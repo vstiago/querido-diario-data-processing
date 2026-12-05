@@ -208,14 +208,15 @@ def gazette_type_is_aggregated(gazette: Dict):
     """
     Checks if gazette contains publications by more than one city.
 
-    Currently, this is being done by verifying if the territory_id finishes in "00000".
+    Currently, this is being done by verifying if the territory_id finishes in "00000"
+    (or "00001" for states with a second association, such as FGM in Goiás: "5200001").
     This is a special code we are using for gazettes from associations of cities from a
     state.
 
     E.g. If cities from Alagoas have their territory_id's starting with "27", an
     association file will be given territory_id "270000" and will be detected.
     """
-    return str(gazette["territory_id"][-5:]).strip() == "00000"
+    return str(gazette["territory_id"][-5:]).strip() in {"00000", "00001"}
 
 
 def upload_raw_text(path: Union[str, Path], content: str, storage: StorageInterface):

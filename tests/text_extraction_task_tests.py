@@ -302,3 +302,12 @@ class TextExtractionTaskTests(TestCase):
         self.storage_mock.upload_content.return_value = "http://test.com/some_file.txt"
         upload_gazette_raw_text(self.storage_mock, gazette_id, content, file_key)
         self.storage_mock.upload_content.assert_called_once_with(content, file_key)
+
+    def test_gazette_type_is_aggregated_supports_second_association_suffix(self):
+        from tasks.gazette_text_extraction import gazette_type_is_aggregated
+
+        self.assertTrue(gazette_type_is_aggregated({"territory_id": "2600000"}))
+        self.assertTrue(gazette_type_is_aggregated({"territory_id": "5200000"}))
+        self.assertTrue(gazette_type_is_aggregated({"territory_id": "5200001"}))
+        self.assertFalse(gazette_type_is_aggregated({"territory_id": "5208707"}))
+        self.assertFalse(gazette_type_is_aggregated({"territory_id": "3550308"}))

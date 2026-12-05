@@ -49,6 +49,7 @@ def create_aggregates(database: DatabaseInterface, storage: StorageInterface):
                 g_years.territory_id=t.id
         WHERE
             t.id NOT LIKE '%00000'
+            AND t.id NOT LIKE '%00001'
         GROUP BY 
             code,
             g_years.year
